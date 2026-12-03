@@ -85,7 +85,11 @@ export interface Testimonial {
 // ----------------------------------------------------
 
 export const COMPANY_INFO = {
+<<<<<<< HEAD
   name: 'JCL Real Estate',
+=======
+  name: 'JCL Royal Group Ltd',
+>>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
   shortName: 'JCL Group',
   ceo: {
     name: 'Mr. Eric Kwaw',
@@ -94,7 +98,11 @@ export const COMPANY_INFO = {
     bio: 'Mr. Eric Kwaw, the visionary CEO and founder of JCL Group, has built an enterprise founded on dependable property solutions, litigation-free land development, civil construction excellence, and trusted Tonefo electrical gadget supply. His leadership guarantees transparency, prompt delivery, and lifelong client satisfaction.',
     image: 'https://res.cloudinary.com/dqidnnssq/image/upload/v1771239782/ceo_ukjbgd.jpg',
   },
+<<<<<<< HEAD
   logo: '/images/jcl-real-estate-logo.jpg',
+=======
+  logo: '/images/jcl-royal-group.jpg',
+>>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
   motto: 'Get us your land and we will pre-finance your building',
   phones: [
     { label: 'Primary / WhatsApp', number: '055 266 6222', clean: '0552666222' },
@@ -106,13 +114,21 @@ export const COMPANY_INFO = {
   locationDetails: {
     town: 'New Bortiano',
     landmark: 'West Hills Mall - GCB, Adjacent GRA',
+<<<<<<< HEAD
     building: 'GCB Bank Building (Ground Floor), StarLife (1st Floor), JCL Real Estate (Top Floor)',
+=======
+    building: 'GCB Bank Building (Ground Floor), StarLife (1st Floor), JCL Royal Group (Top Floor)',
+>>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
     directions: 'Located at New Bortiano near West Hills Mall, in the GCB Bank building directly adjacent to the Ghana Revenue Authority (GRA) office.',
   },
   officeImages: [
     {
       src: '/images/office/office-building-1.jpg',
+<<<<<<< HEAD
       alt: 'JCL Real Estate Corporate Headquarters - Street View at New Bortiano',
+=======
+      alt: 'JCL Royal Group Corporate Headquarters - Street View at New Bortiano',
+>>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
       title: 'Headquarters Building - New Bortiano',
       caption: 'Main roadside view showing JCL sign, GCB Bank on ground floor, adjacent GRA & near West Hills Mall'
     },
@@ -720,7 +736,11 @@ export const MOCK_FAQS: FAQItem[] = [
   },
   {
     id: 'faq-4',
+<<<<<<< HEAD
     question: 'What does Turnkey Construction cover with JCL Real Estate?',
+=======
+    question: 'What does Turnkey Construction cover with JCL Royal Group?',
+>>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
     answer: 'Our turnkey service covers the full spectrum: architectural concept, structural engineering drawings, municipal building permits, excavation, structural masonry, roofing, plumbing, electrical installations (including Tonefo smart automation), and luxury interior finishes—delivering keys to a move-in ready home.',
     category: 'Construction'
   },
