@@ -1,10 +1,13 @@
 import ConstructionLayout from '@/components/ConstructionLayout';
 import Simulator from '@/components/Simulator';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Cost Estimator | Pre-Construction Simulator | JCL Royal Group',
-  description: 'Get an indicative cost range for your Ghana building project based on 2026 Greater Accra benchmarks. Not a formal quote — the JCL team confirms exact cost in a Bill of Quantities after a site assessment.',
-};
+  description:
+    'Get an indicative cost range for your Ghana building project based on 2026 Greater Accra benchmarks. Not a formal quote — the JCL team confirms exact cost in a Bill of Quantities after a site assessment.',
+  path: '/simulator',
+});
 
 export default function SimulatorPage() {
   return (

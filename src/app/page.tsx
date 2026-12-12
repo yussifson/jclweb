@@ -6,6 +6,14 @@ import CompletedProjects from '@/components/CompletedProjects';
 import { constructionServices } from '@/data/construction';
 import { completedProjects, heroMedia } from '@/data/projectMedia';
 import { galleryItems } from '@/data/gallery';
+import { pageMetadata } from '@/lib/seo/site';
+
+export const metadata = pageMetadata({
+  title: 'JCL Royal Group | Building & Construction in Ghana',
+  description:
+    'JCL Royal Group delivers architectural drawings, residential and commercial construction, bills of quantities, project management and land surveying across Ghana.',
+  path: '/',
+});
 
 export default function Home() {
   const hasProjects = completedProjects.some(project => project.photos.length > 0);

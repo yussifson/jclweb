@@ -2,12 +2,14 @@ import Link from 'next/link';
 import ConstructionLayout from '@/components/ConstructionLayout';
 import { COMPANY_INFO } from '@/data/mockData';
 import { VERIFICATION } from '@/data/verification';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'How to verify us | JCL Royal Group',
   description:
     'Independently confirm JCL is real before you send a single cedi — visit the office, check the company registration, verify our professionals, and confirm official channels.',
-};
+  path: '/verify',
+});
 
 export default function VerifyPage() {
   const whatsapp = COMPANY_INFO.social.whatsapp;
