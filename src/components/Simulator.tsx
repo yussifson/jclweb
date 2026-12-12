@@ -3,19 +3,28 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { clsx } from 'clsx';
-import { Building2, SlidersHorizontal, MapPin, Coins, Info } from 'lucide-react';
+import { Building2, SlidersHorizontal, MapPin, Coins, Info, Clock, Receipt, MessageCircle, Mail } from 'lucide-react';
 import {
   ACCRA_AREAS,
   BUILDING_TYPES,
   CURRENCIES,
   DEFAULTS,
   FINISH_LEVELS,
+  PAYMENT_PACKAGES,
   PRELIMS,
   BuildingTypeId,
   CurrencyCode,
   FinishLevelId,
+  PaymentPackageId,
 } from '@/lib/simulator/config';
-import { computeCost, formatMoney } from '@/lib/simulator/engine';
+import {
+  buildSendMessage,
+  computeCost,
+  computePaymentSchedule,
+  formatMoney,
+  getDurationMonths,
+} from '@/lib/simulator/engine';
+import { COMPANY_INFO } from '@/data/mockData';
 
 const GHS_SYMBOL = CURRENCIES[0].symbol;
 
@@ -39,6 +48,7 @@ export default function Simulator() {
   const [currencyCode, setCurrencyCode] = useState<CurrencyCode>(DEFAULTS.currencyCode);
   const [currencyRate, setCurrencyRate] = useState<number>(findCurrency(DEFAULTS.currencyCode).ghsPerUnit);
   const [accraArea, setAccraArea] = useState<string>(DEFAULTS.accraArea);
+  const [paymentPackageId, setPaymentPackageId] = useState<PaymentPackageId>(DEFAULTS.paymentPackageId);
 
   function pickBuildingType(id: BuildingTypeId) {
     setBuildingTypeId(id);
@@ -54,6 +64,41 @@ export default function Simulator() {
     () => computeCost({ areaSqm, finishLevelId, currencyCode, currencyRateGhsPerUnit: currencyRate }),
     [areaSqm, finishLevelId, currencyCode, currencyRate],
   );
+
+  const duration = useMemo(
+    () => getDurationMonths(buildingTypeId, areaSqm),
+    [buildingTypeId, areaSqm],
+  );
+
+  const paymentPackage = PAYMENT_PACKAGES.find(p => p.id === paymentPackageId)!;
+  const paymentSchedule = useMemo(
+    () => computePaymentSchedule({
+      packageId: paymentPackageId,
+      totalDisplay: result.totalDisplay,
+      totalGhs: result.totalGhs,
+    }),
+    [paymentPackageId, result.totalDisplay, result.totalGhs],
+  );
+
+  const finishLevel = FINISH_LEVELS.find(l => l.id === finishLevelId)!;
+  const sendMessage = useMemo(
+    () => buildSendMessage({
+      buildingTypeLabel: buildingType.label,
+      areaSqm,
+      finishLevelLabel: finishLevel.label,
+      accraArea,
+      currencyCode: result.currencyCode,
+      currencySymbol: result.currencySymbol,
+      totalDisplay: result.totalDisplay,
+      totalGhs: result.totalGhs,
+      durationMonths: duration,
+      paymentPackageLabel: paymentPackage.label,
+    }),
+    [buildingType.label, areaSqm, finishLevel.label, accraArea, result, duration, paymentPackage.label],
+  );
+
+  const whatsappHref = 'https://wa.me/' + COMPANY_INFO.phones[0].clean.replace('+', '') + '?text=' + encodeURIComponent(sendMessage);
+  const mailHref = 'mailto:' + COMPANY_INFO.email + '?subject=' + encodeURIComponent('Project plan from the JCL simulator') + '&body=' + encodeURIComponent(sendMessage);
 
   const maxBoqAmount = Math.max(1, ...result.boq.map(line => line.amount));
   const prelimsLowDisplay = result.totalDisplay.low - result.constructionDisplay.low;
@@ -221,6 +266,39 @@ export default function Simulator() {
             </label>
           )}
         </fieldset>
+
+        <fieldset className={card}>
+          <legend className={sectionHeading}>
+            <Receipt size={16} aria-hidden="true" /> Payment package
+          </legend>
+          <div className="space-y-3">
+            {PAYMENT_PACKAGES.map(pkg => {
+              const isActive = paymentPackageId === pkg.id;
+              return (
+                <label
+                  key={pkg.id}
+                  className={clsx(
+                    'block cursor-pointer rounded-xl border px-4 py-4 transition',
+                    isActive
+                      ? 'border-brand-blueDeep bg-brand-blueLight'
+                      : 'border-brand-blueLight bg-white hover:border-brand-blue',
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="payment-package"
+                    value={pkg.id}
+                    checked={isActive}
+                    onChange={() => setPaymentPackageId(pkg.id)}
+                    className="sr-only"
+                  />
+                  <span className="block text-base font-semibold text-brand-blueDeep">{pkg.label}</span>
+                  <span className="mt-1 block text-sm text-brand-muted">{pkg.summary}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
       </form>
 
       <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Estimated cost output">
@@ -255,6 +333,20 @@ export default function Simulator() {
         </div>
 
         <div className={card}>
+          <p className={sectionHeading}>
+            <Clock size={16} aria-hidden="true" /> Estimated duration
+          </p>
+          <p className="text-3xl font-semibold leading-tight text-brand-blueDeep sm:text-4xl">
+            {duration.low}&ndash;{duration.high}
+            <span className="ml-2 text-lg font-medium text-brand-blueDark">months</span>
+          </p>
+          <p className="mt-2 text-sm text-brand-muted">
+            Typical on-site build window for a {buildingType.label.toLowerCase()} at this scale.
+            {buildingType.isCustom && ' Based on the nearest preset by area.'}
+          </p>
+        </div>
+
+        <div className={card}>
           <p className={sectionHeading}>Mini Bill of Quantities</p>
           <p className="mb-5 text-sm text-brand-muted">Where the construction cost goes, using the midpoint rate.</p>
           <ul className="space-y-4">
@@ -283,6 +375,40 @@ export default function Simulator() {
           </ul>
         </div>
 
+        <div className={card}>
+          <p className={sectionHeading}>
+            <Receipt size={16} aria-hidden="true" /> Payment schedule
+          </p>
+          <p className="mb-5 text-sm text-brand-muted">
+            Based on <span className="font-medium text-brand-blueDeep">{paymentPackage.label}</span>. Under the staged options, payment follows verified, completed work — never everything up front.
+          </p>
+          <ol className="space-y-3">
+            {paymentSchedule.map((line, index) => (
+              <li
+                key={line.id}
+                className="rounded-xl border border-brand-blueLight bg-brand-surface px-4 py-3"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <div>
+                    <span className="block text-sm font-semibold text-brand-blueDeep">
+                      {String(index + 1).padStart(2, '0')} / {line.label}
+                    </span>
+                    {line.note && <span className="mt-1 block text-xs text-brand-muted">{line.note}</span>}
+                  </div>
+                  <span className="text-right text-sm font-semibold text-brand-blueDark">
+                    {formatMoney(line.amountDisplay.low, result.currencySymbol)}
+                    <span className="mx-1 text-brand-muted">&ndash;</span>
+                    {formatMoney(line.amountDisplay.high, result.currencySymbol)}
+                    <span className="mt-1 block text-xs font-normal text-brand-muted">
+                      {Math.round(line.shareOfTotal * 100)}% of total
+                    </span>
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
         <div className="rounded-2xl border border-brand-blueLight bg-brand-surface p-6 text-sm leading-relaxed text-brand-slate">
           <p className="mb-3 flex items-center gap-2 font-semibold text-brand-blueDeep">
             <Info size={16} aria-hidden="true" /> This is an indicative estimate, not a quote.
@@ -290,10 +416,28 @@ export default function Simulator() {
           <p>
             Figures are based on 2026 Greater Accra construction benchmarks and include a {prelimsLowPct}&ndash;{prelimsHighPct}% preliminaries uplift for drawings, permits, professional fees, site security and utilities. The exact cost for your project is confirmed by the JCL team in a Bill of Quantities after a site assessment.
           </p>
-          <div className="mt-5 flex flex-wrap gap-4">
-            <Link href="/contact" className="button">Request a Bill of Quantities</Link>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button inline-flex items-center gap-2"
+              aria-label="Send plan to JCL on WhatsApp"
+            >
+              <MessageCircle size={18} aria-hidden="true" /> Send plan on WhatsApp
+            </a>
+            <a
+              href={mailHref}
+              className="button button-light inline-flex items-center gap-2"
+              aria-label="Send plan to JCL by email"
+            >
+              <Mail size={18} aria-hidden="true" /> Send plan by email
+            </a>
             <Link href="/services" className="text-link">See our construction services</Link>
           </div>
+          <p className="mt-3 text-xs text-brand-muted">
+            Both options open a pre-filled message with your choices and the estimated range. Nothing is sent until you tap send.
+          </p>
         </div>
       </aside>
     </div>

@@ -12,6 +12,7 @@ export type BuildingTypeId =
   | 'warehouse'
   | 'custom';
 export type CurrencyCode = 'GHS' | 'USD' | 'GBP' | 'EUR';
+export type PaymentPackageId = 'split-40-60' | 'pay-as-you-go' | 'full-payment';
 
 export interface FinishLevel {
   id: FinishLevelId;
@@ -26,7 +27,17 @@ export interface BuildingType {
   label: string;
   description: string;
   defaultAreaSqm: number;
+  durationMonthsLow: number;
+  durationMonthsHigh: number;
   isCustom?: boolean;
+}
+
+export interface PaymentPackage {
+  id: PaymentPackageId;
+  label: string;
+  short: string;
+  summary: string;
+  upfrontRatio: number;
 }
 
 export interface Currency {
@@ -60,15 +71,16 @@ export const PRELIMS: Prelim = {
   highRatio: 0.20, // 20% high — editable default
 };
 
-// Building types, each with a default floor area preset in square metres.
+// Building types, each with a default floor area preset in square metres plus an
+// estimated construction duration range in months. Custom uses the nearest band by area.
 export const BUILDING_TYPES: BuildingType[] = [
-  { id: 'house-2bed', label: '2-bedroom house', description: 'Compact single-level dwelling.', defaultAreaSqm: 90 }, // editable default
-  { id: 'house-3bed', label: '3-bedroom house', description: 'Typical family residence.', defaultAreaSqm: 130 }, // editable default
-  { id: 'house-4bed', label: '4-bedroom house', description: 'Larger family residence.', defaultAreaSqm: 180 }, // editable default
-  { id: 'villa-luxury', label: 'Luxury villa', description: 'High-end standalone residence.', defaultAreaSqm: 320 }, // editable default
-  { id: 'two-storey', label: '2-storey building', description: 'Two-level residential or small commercial.', defaultAreaSqm: 280 }, // editable default
-  { id: 'warehouse', label: 'Warehouse / commercial', description: 'Single-storey commercial or light-industrial shell.', defaultAreaSqm: 500 }, // editable default
-  { id: 'custom', label: 'Custom', description: 'Enter your own floor area.', defaultAreaSqm: 150, isCustom: true }, // editable default starting value
+  { id: 'house-2bed', label: '2-bedroom house', description: 'Compact single-level dwelling.', defaultAreaSqm: 90, durationMonthsLow: 4, durationMonthsHigh: 6 }, // editable defaults
+  { id: 'house-3bed', label: '3-bedroom house', description: 'Typical family residence.', defaultAreaSqm: 130, durationMonthsLow: 5, durationMonthsHigh: 7 }, // editable defaults
+  { id: 'house-4bed', label: '4-bedroom house', description: 'Larger family residence.', defaultAreaSqm: 180, durationMonthsLow: 7, durationMonthsHigh: 10 }, // editable defaults
+  { id: 'villa-luxury', label: 'Luxury villa', description: 'High-end standalone residence.', defaultAreaSqm: 320, durationMonthsLow: 10, durationMonthsHigh: 14 }, // editable defaults
+  { id: 'two-storey', label: '2-storey building', description: 'Two-level residential or small commercial.', defaultAreaSqm: 280, durationMonthsLow: 9, durationMonthsHigh: 12 }, // editable defaults
+  { id: 'warehouse', label: 'Warehouse / commercial', description: 'Single-storey commercial or light-industrial shell.', defaultAreaSqm: 500, durationMonthsLow: 8, durationMonthsHigh: 12 }, // editable defaults
+  { id: 'custom', label: 'Custom', description: 'Enter your own floor area.', defaultAreaSqm: 150, durationMonthsLow: 5, durationMonthsHigh: 7, isCustom: true }, // editable default starting values; duration resolved by nearest band in the engine
 ];
 
 // Mini-BOQ stages as a percentage of construction-only cost. Must sum to 100.
@@ -99,9 +111,18 @@ export const ACCRA_AREAS: readonly string[] = [
   'Other',
 ];
 
+// Payment packages — names and structures mirror the site's /packages page.
+// upfrontRatio: share of total paid at commencement, before any staged release.
+export const PAYMENT_PACKAGES: PaymentPackage[] = [
+  { id: 'split-40-60', label: 'Split Payment (40 / 60)', short: '40 / 60', summary: '40% at commencement, 60% released against verified milestones.', upfrontRatio: 0.40 }, // editable default
+  { id: 'pay-as-you-go', label: 'Pay as you go', short: 'Pay as you go', summary: 'Nothing up front. Each stage is released only when the prior stage is verified complete.', upfrontRatio: 0 }, // editable default
+  { id: 'full-payment', label: 'Full payment', short: 'Full payment', summary: 'One payment up front against the agreed scope and quotation.', upfrontRatio: 1 }, // editable default
+];
+
 export const DEFAULTS = {
   buildingTypeId: 'house-3bed' as BuildingTypeId,
   finishLevelId: 'standard' as FinishLevelId,
   currencyCode: 'GHS' as CurrencyCode,
   accraArea: 'Bortianor / Weija-Gbawe',
+  paymentPackageId: 'split-40-60' as PaymentPackageId,
 };
