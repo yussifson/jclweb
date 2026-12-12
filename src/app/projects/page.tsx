@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo/site';
 export const metadata = pageMetadata({
   title: 'Gallery | Completed and in-progress JCL projects in Ghana',
   description:
-    'Browse completed and in-progress residential and commercial builds by JCL Royal Group across Ghana — shared with each client’s permission.',
+    'Browse completed and in-progress residential and commercial builds by JCL Royal Group across Ghana, shared with each client’s permission.',
   path: '/projects',
 });
 import { COMPANY_INFO } from '@/data/mockData';

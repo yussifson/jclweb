@@ -219,7 +219,7 @@ export default function Simulator() {
           <legend className={sectionHeading}>
             <MapPin size={16} aria-hidden="true" /> Area in Greater Accra
           </legend>
-          <p className="mb-3 text-xs text-brand-muted">For context &mdash; the location does not change the estimate.</p>
+          <p className="mb-3 text-xs text-brand-muted">For context only. The location does not change the estimate.</p>
           <label className="block">
             <span className="sr-only">Pick an area in Greater Accra</span>
             <select
@@ -362,7 +362,7 @@ export default function Simulator() {
                   </div>
                   <div className="h-2 w-full rounded-full bg-brand-blueLight" role="presentation">
                     <div
-                      className="h-full rounded-full bg-[var(--brand-accent,#176b4a)]"
+                      className="h-full rounded-full bg-[var(--brand-accent,#0466c8)]"
                       style={{ width: widthPct + '%' }}
                     />
                   </div>
@@ -380,7 +380,7 @@ export default function Simulator() {
             <Receipt size={16} aria-hidden="true" /> Payment schedule
           </p>
           <p className="mb-5 text-sm text-brand-muted">
-            Based on <span className="font-medium text-brand-blueDeep">{paymentPackage.label}</span>. Under the staged options, payment follows verified, completed work — never everything up front.
+            Based on <span className="font-medium text-brand-blueDeep">{paymentPackage.label}</span>. Under the staged options, payment follows verified, completed work. Never everything up front.
           </p>
           <ol className="space-y-3">
             {paymentSchedule.map((line, index) => (

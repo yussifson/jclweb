@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo/site';
 export const metadata = pageMetadata({
   title: 'How to verify us | JCL Royal Group',
   description:
-    'Independently confirm JCL is real before you send a single cedi — visit the office, check the company registration, verify our professionals, and confirm official channels.',
+    'Independently confirm JCL is real before you send a single cedi: visit the office, check the company registration, verify our professionals, and confirm official channels.',
   path: '/verify',
 });
 
@@ -36,7 +36,7 @@ export default function VerifyPage() {
             Don&rsquo;t trust a logo. <em>Check us.</em>
           </h1>
           <p>
-            The biggest fear in Ghanaian property is fraud — fake agents, cloned websites, contractors who vanish.
+            The biggest fear in Ghanaian property is fraud: fake agents, cloned websites, contractors who vanish.
             So we don&rsquo;t ask for your trust. Here is how to confirm JCL is real, independently, before you
             send a single cedi.
           </p>
@@ -54,7 +54,7 @@ export default function VerifyPage() {
                 <span className="service-row-number">{nextNumber()}</span>
               </div>
               <div className="service-row-body">
-                <h3>Visit the office — or send someone.</h3>
+                <h3>Visit the office, or send someone.</h3>
                 <p>
                   We work from the top floor of the GCB Bank building in New Bortianor, near West Hills Mall
                   (GCB Bank on the ground floor, StarLife on the first, JCL on the top). Walk in, or send a
@@ -81,7 +81,7 @@ export default function VerifyPage() {
                   <h3>Check our company registration.</h3>
                   <p>
                     We are registered with the {VERIFICATION.companyRegistration.registry}. Our registration
-                    number is below — anyone can confirm it on the public register.
+                    number is below. Anyone can confirm it on the public register.
                   </p>
                   <dl className="verify-detail">
                     <dt>Registry</dt>
@@ -131,7 +131,7 @@ export default function VerifyPage() {
                 <h3>Confirm our official channels.</h3>
                 <p>
                   We operate only from jclroyalgh.com and the phone numbers and email on this site. If anyone
-                  contacts you from another domain, number or account claiming to be JCL, it is not us — call
+                  contacts you from another domain, number or account claiming to be JCL, it is not us. Call
                   us on our listed number to confirm.
                 </p>
                 <dl className="verify-detail">

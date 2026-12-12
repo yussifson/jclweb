@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 const FEARS: { title: string; body: string }[] = [
   {
     title: 'Is the land real and clear?',
-    body: 'Before any money moves, our surveyor confirms the boundaries and title. You, your lawyer, or a trusted relative can verify it independently — we build the check in, not around it.',
+    body: 'Before any money moves, our surveyor confirms the boundaries and title. You, your lawyer, or a trusted relative can verify it independently. We build the check in, not around it.',
   },
   {
     title: 'Will it actually get built?',
@@ -23,7 +23,7 @@ const FEARS: { title: string; body: string }[] = [
   },
   {
     title: 'Is it safe to pay from abroad?',
-    body: 'A transparent Bill of Quantities is agreed up front, and payments are tied to verified, completed stages — 40/60 or pay-as-you-go — never everything up front.',
+    body: 'A transparent Bill of Quantities is agreed up front, and payments are tied to verified, completed stages. The schedule is 40/60 or pay-as-you-go, never everything up front.',
   },
 ];
 
@@ -41,7 +41,7 @@ const STEPS: { title: string; body: string }[] = [
     body: 'You review the drawings, the costs and the schedule, and choose a payment package.',
   },
   {
-    title: 'We build — and you follow it',
+    title: 'We build, and you follow it',
     body: 'Construction with geotagged photo, video and written updates at every stage.',
   },
   {
@@ -78,8 +78,8 @@ export default function BuildingFromAbroadPage() {
             Build in Ghana <em>from wherever you are</em>.
           </h1>
           <p>
-            For Ghanaians and investors living abroad. JCL handles the whole build — land, drawings, costing,
-            construction — and shows you every step, so you never have to wonder what is happening on your site.
+            For Ghanaians and investors living abroad. JCL handles the whole build (land, drawings, costing,
+            construction) and shows you every step, so you never have to wonder what is happening on your site.
           </p>
           <div className="packages-footnote-actions">
             <Link href="/simulator" className="button">Estimate your build</Link>

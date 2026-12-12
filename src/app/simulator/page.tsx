@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo/site';
 export const metadata = pageMetadata({
   title: 'Cost Estimator | Pre-Construction Simulator | JCL Royal Group',
   description:
-    'Get an indicative cost range for your Ghana building project based on 2026 Greater Accra benchmarks. Not a formal quote — the JCL team confirms exact cost in a Bill of Quantities after a site assessment.',
+    'Get an indicative cost range for your Ghana building project based on 2026 Greater Accra benchmarks. Not a formal quote. The JCL team confirms exact cost in a Bill of Quantities after a site assessment.',
   path: '/simulator',
 });
 

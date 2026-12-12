@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo/site';
 export const metadata = pageMetadata({
   title: 'About JCL Royal Group | Building Ghana for 20+ years',
   description:
-    'Meet JCL Royal Group — a multi-sector Ghanaian conglomerate covering real estate, construction, hospitality and more, led by Eric Kwaw from our New Bortianor office.',
+    'Meet JCL Royal Group, a multi-sector Ghanaian conglomerate covering real estate, construction, hospitality and more, led by Eric Kwaw from our New Bortianor office.',
   path: '/about',
 });
 

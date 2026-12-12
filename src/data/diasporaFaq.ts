@@ -14,7 +14,7 @@ export const DIASPORA_FAQ: FaqItem[] = [
       {
         kind: 'text',
         value:
-          'Yes — this is exactly who we build for. You share your plot and plans, we verify the land, produce the drawings and Bill of Quantities, agree a staged payment plan, and build while sending you updates at every stage.',
+          'Yes, this is exactly who we build for. You share your plot and plans, we verify the land, produce the drawings and Bill of Quantities, agree a staged payment plan, and build while sending you updates at every stage.',
       },
     ],
   },
@@ -34,7 +34,7 @@ export const DIASPORA_FAQ: FaqItem[] = [
       {
         kind: 'text',
         value:
-          'No. Payments are tied to verified, completed stages — 40/60 or pay-as-you-go — so you never hand over the full amount before the work is done.',
+          'No. Payments are tied to verified, completed stages (40/60 or pay-as-you-go), so you never hand over the full amount before the work is done.',
       },
     ],
   },
@@ -65,7 +65,7 @@ export const DIASPORA_FAQ: FaqItem[] = [
       {
         kind: 'text',
         value:
-          'Non-citizens typically hold property through a long-term leasehold rather than freehold. The rules depend on your situation, so we will explain the current position and connect you with a qualified lawyer — we do not give legal advice ourselves.',
+          'Non-citizens typically hold property through a long-term leasehold rather than freehold. The rules depend on your situation, so we will explain the current position and connect you with a qualified lawyer. We do not give legal advice ourselves.',
       },
     ],
   },
