@@ -14,6 +14,7 @@ const NAV_ITEMS: [string, string][] = [
   ['Gallery', '/projects'],
   ['Packages', '/packages'],
   ['Cost Estimator', '/simulator'],
+  ['Building from Abroad', '/building-from-abroad'],
   ['About', '/about'],
   ['Contact', '/contact'],
 ];
