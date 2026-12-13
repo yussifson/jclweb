@@ -4,9 +4,11 @@ import { COMPANY_INFO } from '@/data/mockData';
 
 const FOOTER_NAV: [string, string][] = [
   ['Services', '/services'],
-  ['Tonefo', '/tonefo'],
-  ['Gallery', '/projects'],
   ['Packages', '/packages'],
+  ['Gallery', '/projects'],
+  ['Cost Estimator', '/simulator'],
+  ['Building from Abroad', '/building-from-abroad'],
+  ['Tonefo', '/tonefo'],
   ['About', '/about'],
   ['How to verify us', '/verify'],
   ['Contact', '/contact'],

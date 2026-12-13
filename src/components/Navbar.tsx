@@ -13,8 +13,6 @@ const NAV_ITEMS: [string, string][] = [
   ['Tonefo', '/tonefo'],
   ['Gallery', '/projects'],
   ['Packages', '/packages'],
-  ['Cost Estimator', '/simulator'],
-  ['Building from Abroad', '/building-from-abroad'],
   ['About', '/about'],
   ['Contact', '/contact'],
 ];
@@ -84,10 +82,6 @@ export default function Navbar({ onOpenInquiry }: { onOpenInquiry?: () => void }
             </Link>
           ))}
         </nav>
-
-        <button className="button header-inquiry" onClick={inquiry}>
-          Start a project
-        </button>
 
         <button
           ref={trigger}
