@@ -7,6 +7,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: '1YrkFwG3bb8OJThXnugbQMPgig__QfqxjKuzKnDuXHM' },
   title: SITE_NAME + ' | Construction, Real Estate & Partnerships in Ghana',
   description: 'Explore JCL Royal Group’s work in Ghana across construction, real estate, mining support, steel fabrication, electronics and travel. Discover partnership opportunities.',
   keywords: [SITE_NAME, 'JCL Real Estate', 'Construction Ghana', 'Mining support', 'Steel fabrication', 'Tonefo', 'Travel and tours', 'Partnerships in Ghana'],
