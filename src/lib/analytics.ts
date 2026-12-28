@@ -66,14 +66,11 @@ export function measurePage(path: string) {
     if (!action || action.getAttribute('aria-disabled') === 'true') return;
     if (action.matches('.tf-card')) send('product_view');
     else if (action.matches('.partner-grid a')) send('partnership_interest');
-    else if (action.matches('.inquiry-form-actions button[type="button"]') && action.closest('form')?.matches(':valid')) send('email_draft');
     else if (action.matches('a[href^="https://wa.me/"],a[href^="https://api.whatsapp.com/"]')) send('whatsapp_click');
-    else if (action.matches('a[href^="mailto:"],.draft-actions a, .draft-mobile')) send('email_draft');
+    else if (action.matches('a[href^="mailto:"],.draft-actions a, .draft-mobile, .inquiry-channels a[target="_blank"]')) send('email_draft');
     else if (action.matches('a[href^="tel:"]')) send('phone_click');
   }
-  function submit(e: Event) {
-    if (e.target instanceof HTMLFormElement && e.target.matches('.inquiry-form')) send('whatsapp_click');
-  }
+  const submitted = () => send('inquiry_submitted');
   let estimated = false;
   function change(e: Event) {
     if (!estimated && path === '/simulator' && e.target instanceof Element && e.target.closest('form')) {
@@ -85,12 +82,12 @@ export function measurePage(path: string) {
     if (e.target instanceof HTMLVideoElement && e.target.controls) send('video_play');
   }
   document.addEventListener('click', click);
-  document.addEventListener('submit', submit);
+  document.addEventListener('jcl:inquiry-accepted', submitted);
   document.addEventListener('change', change);
   document.addEventListener('play', play, true);
   return () => {
     document.removeEventListener('click', click);
-    document.removeEventListener('submit', submit);
+    document.removeEventListener('jcl:inquiry-accepted', submitted);
     document.removeEventListener('change', change);
     document.removeEventListener('play', play, true);
     if (frame.contentWindow) Object.assign(frame.contentWindow, { ['ga-disable-' + id]: true });

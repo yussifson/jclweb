@@ -604,6 +604,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Inquiry form */
 .inquiry-form { display: grid; gap: 20px; }
+.inquiry-form .inquiry-fields { display: grid; gap: 18px; border: 0; min-width: 0; padding: 0; margin: 0; }
+.inquiry-fields:disabled { opacity: .7; }
+.inquiry-form .inquiry-options { min-width: 0; padding: 18px; background: #f3f7fc; border-radius: 16px; overflow-wrap: anywhere; scroll-margin-block: 100px; }
+.inquiry-options p { margin: 8px 0 14px; font-size: 15px; line-height: 1.5; }
+.inquiry-options [role=alert] { color: #96291b; }
+.inquiry-options .inquiry-channels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.jcl-site .site-main .inquiry-form .inquiry-options .inquiry-channels > *,
+.jcl-site .inquiry-modal .inquiry-form .inquiry-options .inquiry-channels > * {
+  display: grid; place-items: center; min-height: 46px; text-align: center; padding: 8px;
+  border: 1px solid #cbdff5; background: white; color: #064c98; border-radius: 10px; font-size: 15px; font-weight: 700;
+}
+.inquiry-channels > :last-child { grid-column: 1 / -1; }
+.jcl-site .site-main .inquiry-form .inquiry-options .inquiry-channels > :is(:hover,:focus-visible),
+.jcl-site .inquiry-modal .inquiry-form .inquiry-options .inquiry-channels > :is(:hover,:focus-visible) { background: #064c98; color: white; }
+@media(max-width:390px) { .inquiry-options .inquiry-channels { grid-template-columns: 1fr; } }
 .inquiry-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .inquiry-form label { display: block; width: 100%; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .inquiry-form label > span { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
