@@ -67,9 +67,11 @@ export function measurePage(path: string) {
     if (action.matches('.tf-card')) send('product_view');
     else if (action.matches('.partner-grid a')) send('partnership_interest');
     else if (action.matches('a[href^="https://wa.me/"],a[href^="https://api.whatsapp.com/"]')) send('whatsapp_click');
-    else if (action.matches('a[href^="mailto:"],.draft-actions a, .draft-mobile, .inquiry-channels a[target="_blank"]')) send('email_draft');
+    else if (action.matches('a[href^="mailto:"],.draft-actions a, .draft-mobile, .inquiry-help a')) send('email_draft');
     else if (action.matches('a[href^="tel:"]')) send('phone_click');
   }
+  const whatsappDraft = () => send('whatsapp_click');
+  const emailDraft = () => send('email_draft');
   const submitted = () => send('inquiry_submitted');
   let estimated = false;
   function change(e: Event) {
@@ -83,11 +85,15 @@ export function measurePage(path: string) {
   }
   document.addEventListener('click', click);
   document.addEventListener('jcl:inquiry-accepted', submitted);
+  document.addEventListener('jcl:whatsapp-draft', whatsappDraft);
+  document.addEventListener('jcl:email-draft', emailDraft);
   document.addEventListener('change', change);
   document.addEventListener('play', play, true);
   return () => {
     document.removeEventListener('click', click);
     document.removeEventListener('jcl:inquiry-accepted', submitted);
+    document.removeEventListener('jcl:whatsapp-draft', whatsappDraft);
+    document.removeEventListener('jcl:email-draft', emailDraft);
     document.removeEventListener('change', change);
     document.removeEventListener('play', play, true);
     if (frame.contentWindow) Object.assign(frame.contentWindow, { ['ga-disable-' + id]: true });
