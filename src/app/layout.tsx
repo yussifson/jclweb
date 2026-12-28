@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './construction.css';
 import './guides.css';
+import './privacy.css';
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
 import { SITE_NAME, SITE_URL } from '@/lib/seo/site';
 

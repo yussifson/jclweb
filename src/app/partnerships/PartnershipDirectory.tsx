@@ -63,6 +63,7 @@ export default function PartnershipDirectory({ children }: { children: React.Rea
   const [sector, setSector] = useState('');
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState('');
+  const [permission, setPermission] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const editor = useRef<HTMLTextAreaElement>(null);
   const subject = sector || 'General partnership enquiry';
@@ -77,6 +78,7 @@ export default function PartnershipDirectory({ children }: { children: React.Rea
 
   function openDraft() {
     setNotice('');
+    setPermission(false);
     dialog.current?.showModal();
   }
 
@@ -137,10 +139,10 @@ export default function PartnershipDirectory({ children }: { children: React.Rea
             <option value="">General or multiple areas</option>
             {opportunities.map(({ title }) => <option key={title}>{title}</option>)}
           </select>
-          <p>Choose how to get in touch. You can edit the draft before sending it.</p>
+          <p>Your chosen app receives the draft when it opens. Send it to let JCL use your details to respond. <a href="/privacy#enquiries" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
           <div>
-            <a className="button" href={mailto} onClick={event => {
-              if (window.matchMedia('(max-width: 767px) and (pointer: coarse)').matches) return;
+            <a className="button" href={body === template ? mailto : '#enquiry'} onClick={event => {
+              if (body === template && window.matchMedia('(max-width: 767px) and (pointer: coarse)').matches) return;
               event.preventDefault();
               openDraft();
             }}><Mail size={18} /> Open email draft</a>
@@ -161,11 +163,15 @@ export default function PartnershipDirectory({ children }: { children: React.Rea
               setDrafts({ ...drafts, [sector]: event.target.value });
               setNotice('');
             }} />
-            <p>Choose where to finish and send your email. If the draft doesn’t open, copy the message into your inbox.</p>
+            <label className="enquiry-permission">
+              <input type="checkbox" checked={permission} onChange={e => setPermission(e.target.checked)} />
+              <span>I agree to share this draft with my email provider and allow JCL to respond when I send it. <a href="/privacy#enquiries" target="_blank" rel="noopener noreferrer">Privacy policy</a></span>
+            </label>
+            <p>Choose an app to share your draft, or copy the message yourself.</p>
             <div className="draft-actions">
-              <a href={'https://mail.google.com/mail/?view=cm&fs=1&' + webFields.replace('subject=', 'su=')} target="_blank" rel="noopener noreferrer">Gmail</a>
-              <a href={'https://outlook.live.com/mail/0/deeplink/compose?' + webFields} target="_blank" rel="noopener noreferrer">Outlook.com</a>
-              <a href={mailto}>Email app</a>
+              <a aria-disabled={!permission} href={permission ? 'https://mail.google.com/mail/?view=cm&fs=1&' + webFields.replace('subject=', 'su=') : undefined} target="_blank" rel="noopener noreferrer">Gmail</a>
+              <a aria-disabled={!permission} href={permission ? 'https://outlook.live.com/mail/0/deeplink/compose?' + webFields : undefined} target="_blank" rel="noopener noreferrer">Outlook.com</a>
+              <a aria-disabled={!permission} href={permission ? mailto : undefined}>Email app</a>
               <button type="button" onClick={copyMessage}>Copy message</button>
             </div>
             <div role="status">{notice}</div>

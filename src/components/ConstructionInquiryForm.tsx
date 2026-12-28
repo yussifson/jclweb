@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { paymentPackages } from '@/data/paymentPackages';
 import { constructionServices } from '@/data/construction';
 import { COMPANY_INFO } from '@/data/mockData';
@@ -14,6 +14,8 @@ const serviceOptions = [
 
 export default function ConstructionInquiryForm({ initialService = '' }: { initialService?: string }) {
   const [draft, setDraft] = useState<'whatsapp' | 'email' | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   function buildMessage(data: FormData) {
     const service = serviceOptions.find(option => option.id === data.get('service'));
@@ -33,7 +35,7 @@ export default function ConstructionInquiryForm({ initialService = '' }: { initi
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const text = encodeURIComponent(buildMessage(data));
-    window.open('https://wa.me/' + WA_NUMBER + '?text=' + text, '_blank', 'noopener');
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + text, '_blank', 'noopener,noreferrer');
     setDraft('whatsapp');
   }
 
@@ -49,7 +51,7 @@ export default function ConstructionInquiryForm({ initialService = '' }: { initi
   }
 
   return (
-    <form onSubmit={openWhatsAppDraft} onChange={() => setDraft(null)} className="inquiry-form">
+    <form method="post" onSubmit={openWhatsAppDraft} onChange={() => setDraft(null)} className="inquiry-form">
       <div className="inquiry-form-row">
         <label>
           <span>Full name <em>required</em></span>
@@ -85,11 +87,16 @@ export default function ConstructionInquiryForm({ initialService = '' }: { initi
         />
       </label>
       <p className="inquiry-form-note">
-        Choose WhatsApp or email to prepare a draft. Review it and press Send in the app to reach JCL.
+        Opening a draft shares these details with WhatsApp or your email app. JCL receives them when you press Send.
+        Leave out private documents and financial details. <a href="/privacy#enquiries" target="_blank" rel="noopener noreferrer">Privacy policy (new tab)</a>
       </p>
+      <label className="enquiry-permission">
+        <input type="checkbox" required />
+        <span>I agree to share this draft with my chosen app and allow JCL to use my details to respond to my enquiry.</span>
+      </label>
       <div className="inquiry-form-actions">
-        <button type="submit" className="button">Open WhatsApp draft</button>
-        <button type="button" className="text-link" onClick={openEmailDraft}>
+        <button type="submit" disabled={!ready} className="button">Open WhatsApp draft</button>
+        <button type="button" disabled={!ready} className="text-link" onClick={openEmailDraft}>
           Open email draft
         </button>
       </div>

@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { PreferencesButton } from './PrivacyControls';
 import { Linkedin, Music2, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO, PARTNERSHIP_CONTACT } from '@/data/mockData';
 
@@ -16,6 +17,7 @@ const FOOTER_NAV: [string, string][] = [
   ['About', '/about'],
   ['How to verify us', '/verify'],
   ['Contact', '/contact'],
+  ['Privacy policy', '/privacy'],
 ];
 
 export default function Footer() {
@@ -84,6 +86,7 @@ export default function Footer() {
           {FOOTER_NAV.map(([title, url]) => (
             <Link key={url} href={url}>{title}</Link>
           ))}
+          <PreferencesButton />
         </nav>
         <p>© {new Date().getFullYear()} JCL Royal Group · Ghana</p>
       </div>

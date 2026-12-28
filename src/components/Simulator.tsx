@@ -482,6 +482,7 @@ export default function Simulator() {
           <p>
             The estimate includes a {prelimsLowPct}&ndash;{prelimsHighPct}% allowance for drawings, permits, professional fees, site security and utilities. Site conditions, material prices and design choices can change the cost. For a project-specific quote, ask JCL about a site assessment and a detailed Bill of Quantities.
           </p>
+          <p className="mt-3">Opening a draft shares your estimate with the selected app. Send it if you want JCL to follow up. <Link href="/privacy#enquiries">Privacy policy</Link></p>
           <div className="mt-5 flex flex-wrap gap-3">
             <a
               href={whatsappHref}
