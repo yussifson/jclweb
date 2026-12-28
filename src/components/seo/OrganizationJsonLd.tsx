@@ -1,4 +1,4 @@
-import { COMPANY_INFO } from '@/data/mockData';
+import { COMPANY_INFO, PARTNERSHIP_CONTACT } from '@/data/mockData';
 import { SITE_NAME, SITE_URL } from '@/lib/seo/site';
 
 type PostalAddress = {
@@ -10,8 +10,8 @@ type PostalAddress = {
 };
 
 type OrganizationNode = {
-  '@context': 'https://schema.org';
-  '@type': ['GeneralContractor', 'HomeAndConstructionBusiness'];
+  '@type': 'Organization';
+  contactPoint: { '@type': 'ContactPoint'; contactType: string; email: string; url: string };
   '@id': string;
   name: string;
   url: string;
@@ -40,7 +40,6 @@ function buildNode(): OrganizationNode {
   const sameAs: string[] = [
     COMPANY_INFO.social.linkedin,
     COMPANY_INFO.social.tiktok,
-    COMPANY_INFO.social.whatsapp,
   ].filter((v): v is string => typeof v === 'string' && v.length > 0);
 
   const logoPath = COMPANY_INFO.logo;
@@ -51,17 +50,22 @@ function buildNode(): OrganizationNode {
     : undefined;
 
   const node: OrganizationNode = {
-    '@context': 'https://schema.org',
-    '@type': ['GeneralContractor', 'HomeAndConstructionBusiness'],
+    '@type': 'Organization',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'Partnership enquiries',
+      email: PARTNERSHIP_CONTACT.email,
+      url: SITE_URL + '/partnerships#enquiry',
+    },
     '@id': SITE_URL + '/#organization',
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      'JCL Royal Group is a Ghanaian construction and real estate team delivering architectural drawings, bills of quantities, land surveying, residential and commercial construction, and full project management.',
+      'JCL Royal Group is a Ghanaian group active in construction, real estate, mining support, steel fabrication, electronics and travel.',
     telephone: telephones,
     email: COMPANY_INFO.email,
     address: buildAddress(),
-    areaServed: 'Greater Accra, Ghana',
+    areaServed: 'Ghana',
     sameAs,
   };
 
@@ -74,7 +78,33 @@ function buildNode(): OrganizationNode {
 }
 
 export default function OrganizationJsonLd() {
-  const json = JSON.stringify(buildNode());
+  const group = buildNode();
+  const json = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      group,
+      {
+        '@type': 'WebSite',
+        '@id': SITE_URL + '/#website',
+        name: SITE_NAME,
+        url: SITE_URL + '/',
+        inLanguage: 'en-GH',
+        publisher: { '@id': group['@id'] },
+      },
+      {
+        '@type': 'GeneralContractor',
+        '@id': SITE_URL + '/#real-estate',
+        name: COMPANY_INFO.name,
+        parentOrganization: { '@id': group['@id'] },
+        url: SITE_URL + '/properties',
+        image: SITE_URL + '/images/office/office-building-1.jpg',
+        telephone: COMPANY_INFO.phones[0].clean,
+        email: COMPANY_INFO.email,
+        address: group.address,
+        areaServed: 'Ghana',
+      },
+    ],
+  }).replace(/</g, '\\u003c');
   return (
     <script
       type="application/ld+json"

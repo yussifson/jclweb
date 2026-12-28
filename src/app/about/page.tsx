@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+import { ArrowUpRight, Play } from 'lucide-react';
+import Link from 'next/link';
 import Image from 'next/image';
 import ConstructionLayout from '@/components/ConstructionLayout';
 import { COMPANY_INFO } from '@/data/mockData';
@@ -8,7 +9,7 @@ import { pageMetadata } from '@/lib/seo/site';
 export const metadata = pageMetadata({
   title: 'About JCL Royal Group | Building Ghana for 20+ years',
   description:
-    'Meet JCL Royal Group, a multi-sector Ghanaian conglomerate covering real estate, construction, hospitality and more, led by Eric Kwaw from our New Bortianor office.',
+    'Meet JCL Royal Group, a Ghanaian family business working in property, construction, mining support, electronics and travel, led by Eric Kwaw in Bortianor.',
   path: '/about',
 });
 
@@ -16,19 +17,25 @@ export default function AboutPage() {
   return (
     <ConstructionLayout>
       <div className="content-width">
-        <header className="page-heading">
-          <p className="eyebrow">About JCL Royal Group</p>
-          <h1>Focused on <em>building</em>.</h1>
-          <p>{constructionIntro}</p>
-          <p>We work with clients on residential and commercial construction across Ghana, from architectural drawings and bills of quantities to project management and land surveying.</p>
-          <Link href="/services" className="text-link">Explore our construction services</Link>
+        <header className="story-intro">
+          <div>
+            <p className="eyebrow">About JCL Royal Group</p>
+            <h1>Building in <em>Ghana</em>.</h1>
+            <p>{constructionIntro}</p>
+            <p>Our team works with you from the first site visit to handover, preparing drawings, estimating costs and managing the work on site.</p>
+            <Link href="/services" className="button">Explore our services <ArrowUpRight size={18} /></Link>
+          </div>
+          <Link className="story-film" href="/projects#company-film">
+            <Image src="/images/projects/jcl-site-team.jpg" alt="JCL team discussing plans on site" width={1280} height={720} sizes="(max-width: 850px) 95vw, 52vw" priority />
+            <span><Play size={17} fill="currentColor" aria-hidden="true" /> Watch the film</span>
+          </Link>
         </header>
 
         <section className="about-group">
           <p className="eyebrow">The group</p>
-          <h2>A multi-sector conglomerate serving Ghana.</h2>
-          <p>{COMPANY_INFO.groupOverview}</p>
-          <p className="about-experience">{COMPANY_INFO.experience}.</p>
+          <h2>From Tarkwa to <em>Accra</em>.</h2>
+          <p>Our family business began more than 20 years ago in a small shop in Tarkwa. We supplied local businesses and took on welding, fabrication and engineering work. Today, JCL Royal Group brings together teams in property, construction, mining support, electronics and travel.</p>
+          <Link href="/partnerships" className="text-link">Explore partnerships with JCL</Link>
           <div className="about-divisions">
             {COMPANY_INFO.divisions.map(division => (
               <article key={division.name} className="about-division">

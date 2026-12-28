@@ -1,80 +1,39 @@
-<<<<<<< HEAD
-const questions = [
-  { question: 'What construction services can I discuss with JCL?', answer: 'Our six services are architectural drawings, residential construction, commercial construction, bills of quantities, project management and land surveying. Contact the team to discuss the scope of your project.' },
-  { question: 'What should I include in a project inquiry?', answer: 'Tell us your site location, the type of building you have in mind and the support you need. If you already have drawings or a proposed timeline, mention them so the team can discuss the next steps with you.' },
-  { question: 'How can I discuss a payment package?', answer: 'Visit our Packages page to see the available approaches, then contact JCL to discuss the terms for your project. Confirm the payment schedule and project scope directly with the team before making a commitment.' },
-  { question: 'How do I arrange an office visit or site discussion?', answer: 'Call or message JCL on WhatsApp to arrange a suitable time. Our Contact page includes the office address, building details and photographs to help you find us.' },
+﻿const questions = [
+  {
+    question: 'I only have a plot of land. Where do we start?',
+    answer: 'Share the site location and what you want to build. We usually start with a land survey and architectural drawings so the rest of the project (quantities, costs, construction scope) can be planned on something solid.',
+  },
+  {
+    question: 'Do I need to have drawings before contacting JCL?',
+    answer: 'No. Many clients come to us with a plot and an idea. We produce the drawings together, agree the scope, and only then price the work. If you already have drawings from another architect, bring them. We will review them with you.',
+  },
+  {
+    question: 'How are payments handled?',
+    answer: 'We discuss payment arrangements directly, around the scope of work. The Packages page outlines three common approaches (40 / 60, pay as you go, and full upfront), but the exact schedule is agreed before any work starts.',
+  },
+  {
+    question: 'I live outside Ghana. Can we still work together?',
+    answer: 'Yes. We work with clients abroad by email, WhatsApp and video calls. Share your site location and the support you are looking for, and we will agree how to proceed before you plan any travel.',
+  },
+  {
+    question: 'How do I visit the office?',
+    answer: 'We are at New Bortianor near West Hills Mall, on the top floor of the GCB Bank building, adjacent to the Ghana Revenue Authority office. Call or message on WhatsApp to arrange a time that works for you.',
+  },
 ];
 
 export default function FAQAccordion() {
-  return <section className="faq-section" aria-labelledby="faq-heading">
-    <h2 id="faq-heading">Before you start</h2>
-    {questions.map(item => <details className="faq-item" key={item.question}>
-      <summary>{item.question}</summary><p>{item.answer}</p>
-    </details>)}
-  </section>;
-=======
-'use client';
-
-import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
-import { MOCK_FAQS } from '@/data/mockData';
-
-export default function FAQAccordion() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-4">
-      {MOCK_FAQS.map((faq, idx) => {
-        const isOpen = openIndex === idx;
-        return (
-          <div
-            key={faq.id}
-            className={`rounded-3xl border transition-all duration-300 p-6 ${
-              isOpen
-                ? 'bg-white border-[#0466c8] shadow-xl shadow-[#0466c8]/5'
-                : 'bg-[#F8FAFC] border-slate-200/90 hover:border-slate-300'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => toggleFAQ(idx)}
-              className="w-full flex items-center justify-between text-left group focus:outline-none"
-            >
-              <div className="flex items-center gap-3 pr-4">
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-xs transition-colors ${
-                  isOpen ? 'bg-[#0466c8] text-white' : 'bg-slate-200 text-slate-700'
-                }`}>
-                  0{idx + 1}
-                </span>
-                <span className={`text-base sm:text-lg font-extrabold transition-colors ${
-                  isOpen ? 'text-[#001845]' : 'text-slate-800 group-hover:text-[#0466c8]'
-                }`}>
-                  {faq.question}
-                </span>
-              </div>
-              <span className={`w-8 h-8 rounded-full flex items-center justify-center border shrink-0 transition-all ${
-                isOpen
-                  ? 'bg-[#0466c8] text-white border-[#0466c8] rotate-180 shadow-xs'
-                  : 'bg-white text-slate-500 border-slate-200 group-hover:border-[#0466c8] group-hover:text-[#0466c8]'
-              }`}>
-                <ChevronDown className="w-4 h-4" />
-              </span>
-            </button>
-
-            {isOpen && (
-              <div className="mt-4 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 font-medium leading-relaxed animate-fadeIn">
-                <p>{faq.answer}</p>
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
+    <section className="faq-section" aria-labelledby="faq-heading">
+      <p className="eyebrow">Common questions</p>
+      <h2 id="faq-heading">Before you start.</h2>
+      <div className="faq-list">
+        {questions.map(item => (
+          <details className="faq-item" key={item.question}>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   );
->>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
 }

@@ -44,7 +44,6 @@ export interface Currency {
   code: CurrencyCode;
   label: string;
   symbol: string;
-  ghsPerUnit: number;
 }
 
 export interface BoqStage {
@@ -92,12 +91,12 @@ export const BOQ_STAGES: BoqStage[] = [
   { id: 'finishing', label: 'Finishing', percentOfConstruction: 25 }, // editable default
 ];
 
-// Currency defaults as GHS per 1 unit of the currency. Editable in the UI.
+// Rates come from the daily feed or the visitor's manual input.
 export const CURRENCIES: Currency[] = [
-  { code: 'GHS', label: 'Ghana Cedi', symbol: 'GH₵', ghsPerUnit: 1 }, // base rate
-  { code: 'USD', label: 'US Dollar', symbol: '$', ghsPerUnit: 11 }, // editable default — swap for the live rate
-  { code: 'GBP', label: 'Pound Sterling', symbol: '£', ghsPerUnit: 14 }, // editable default
-  { code: 'EUR', label: 'Euro', symbol: '€', ghsPerUnit: 12 }, // editable default
+  { code: 'GHS', label: 'Ghana Cedi', symbol: 'GH₵' },
+  { code: 'USD', label: 'US Dollar', symbol: '$' },
+  { code: 'GBP', label: 'Pound Sterling', symbol: '£' },
+  { code: 'EUR', label: 'Euro', symbol: '€' },
 ];
 
 // Greater Accra areas offered for context only; selection must NOT change the estimate.

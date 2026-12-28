@@ -1,13 +1,15 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import './globals.css';
+import './construction.css';
+import './guides.css';
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
-import { SITE_URL } from '@/lib/seo/site';
+import { SITE_NAME, SITE_URL } from '@/lib/seo/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'JCL Real Estate | Building & Construction in Ghana',
-  description: 'Precision in Every Structure. Architectural drawings, residential and commercial construction, bills of quantities, project management and land surveying.',
-  keywords: 'JCL Real Estate, Construction Ghana, Architectural Drawings, Residential Construction, Commercial Construction, Bill of Quantities, Project Management, Land Surveying',
+  title: SITE_NAME + ' | Construction, Real Estate & Partnerships in Ghana',
+  description: 'Explore JCL Royal Group’s work in Ghana across construction, real estate, mining support, steel fabrication, electronics and travel. Discover partnership opportunities.',
+  keywords: [SITE_NAME, 'JCL Real Estate', 'Construction Ghana', 'Mining support', 'Steel fabrication', 'Tonefo', 'Travel and tours', 'Partnerships in Ghana'],
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -27,12 +29,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en-GH" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <link rel="icon" type="image/x-icon" href="/favicon.ico?v=official-logo" />

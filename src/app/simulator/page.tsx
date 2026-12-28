@@ -3,9 +3,9 @@ import Simulator from '@/components/Simulator';
 import { pageMetadata } from '@/lib/seo/site';
 
 export const metadata = pageMetadata({
-  title: 'Cost Estimator | Pre-Construction Simulator | JCL Royal Group',
+  title: 'Building Cost Estimator for Greater Accra, Ghana | JCL Royal Group',
   description:
-    'Get an indicative cost range for your Ghana building project based on 2026 Greater Accra benchmarks. Not a formal quote. The JCL team confirms exact cost in a Bill of Quantities after a site assessment.',
+    'Estimate a construction budget with local 2026 cost data from Greater Accra, Ghana. See a planning range by floor area and finish level. Actual costs may vary.',
   path: '/simulator',
 });
 
@@ -16,7 +16,7 @@ export default function SimulatorPage() {
         <header className="page-heading">
           <p className="eyebrow">Pre-construction simulator</p>
           <h1>An <em>indicative</em> cost range<br />for your build.</h1>
-          <p>Shape your project in a few clicks and see an estimated cost range built on 2026 Greater Accra benchmarks. This is a starting point for a conversation, not a quote.</p>
+          <p>Enter your floor area and choose a finish level. We use local construction cost data from Greater Accra, Ghana, to estimate a budget range for early planning.</p>
         </header>
         <Simulator />
       </div>

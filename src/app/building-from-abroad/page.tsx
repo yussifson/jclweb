@@ -6,7 +6,7 @@ import { DIASPORA_FAQ } from '@/data/diasporaFaq';
 import FaqJsonLd from '@/components/seo/FaqJsonLd';
 
 export const metadata = pageMetadata({
-  title: 'Building from Abroad | JCL Royal Group',
+  title: 'Build a House in Ghana from Abroad | JCL Royal Group',
   description:
     'Build in Ghana from wherever you are. JCL handles land verification, drawings, costing and construction, with geotagged photo, video and written updates at every stage.',
   path: '/building-from-abroad',
@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 const FEARS: { title: string; body: string }[] = [
   {
     title: 'Is the land real and clear?',
-    body: 'Before any money moves, our surveyor confirms the boundaries and title. You, your lawyer, or a trusted relative can verify it independently. We build the check in, not around it.',
+    body: 'Our surveyor checks the site boundaries. We ask for an independent legal review of title and third-party rights before agreeing terms.',
   },
   {
     title: 'Will it actually get built?',
@@ -23,7 +23,7 @@ const FEARS: { title: string; body: string }[] = [
   },
   {
     title: 'Is it safe to pay from abroad?',
-    body: 'A transparent Bill of Quantities is agreed up front, and payments are tied to verified, completed stages. The schedule is 40/60 or pay-as-you-go, never everything up front.',
+    body: 'Review the Bill of Quantities and payment schedule with us. Ask about the 40/60 split or pay-as-you-go if you prefer staged payments. Full payment is also an option.',
   },
 ];
 
@@ -33,11 +33,11 @@ const STEPS: { title: string; body: string }[] = [
     body: 'Tell us the location, the building type, and what you want to build.',
   },
   {
-    title: 'We verify the land and design it',
+    title: 'Check the site and prepare the design',
     body: 'Boundary and title checks, architectural drawings, and a transparent BOQ.',
   },
   {
-    title: 'Agree scope and a staged payment plan',
+    title: 'Agree scope and a payment plan',
     body: 'You review the drawings, the costs and the schedule, and choose a payment package.',
   },
   {
@@ -110,7 +110,7 @@ export default function BuildingFromAbroadPage() {
           </div>
         </section>
 
-        <section className="service-phases" aria-labelledby="steps-heading">
+        <section className="service-phases build-steps" aria-labelledby="steps-heading">
           <header className="service-phase-head">
             <p className="eyebrow">How a build works from abroad</p>
             <h2 id="steps-heading">Five steps, from your screen to your keys.</h2>
@@ -121,9 +121,7 @@ export default function BuildingFromAbroadPage() {
               const number = (index + 1).toString().padStart(2, '0');
               return (
                 <article className="service-row" key={step.title}>
-                  <div className="service-row-marker" aria-hidden="true">
-                    <span className="service-row-number">{number}</span>
-                  </div>
+                  <span className="service-row-number" aria-hidden="true">{number}</span>
                   <div className="service-row-body">
                     <h3>{step.title}</h3>
                     <p>{step.body}</p>

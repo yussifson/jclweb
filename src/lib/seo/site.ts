@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = 'https://jclroyalgh.com';
+export const SITE_URL = 'https://www.jclroyalgh.com';
 export const SITE_NAME = 'JCL Royal Group';
 export const SITE_LOCALE = 'en_GH';
-export const DEFAULT_OG_IMAGE = '/images/jcl-real-estate-logo.jpg';
+export const DEFAULT_OG_IMAGE = '/images/projects/bortianor-redtop.jpg';
 
 export type PageMetaInput = {
   title: string;
@@ -19,6 +19,7 @@ export function pageMetadata({ title, description, path, image }: PageMetaInput)
   return {
     title,
     description,
+    robots: { index: process.env.VERCEL_ENV !== 'preview', follow: true, 'max-image-preview': 'large' },
     alternates: {
       canonical: canonicalPath,
     },

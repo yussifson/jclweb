@@ -1,0 +1,44 @@
+.project-guide { padding-bottom: clamp(40px, 6vw, 88px); }
+.guide-path { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; color: var(--muted); font-size: 14px; }
+.guide-path a::after { content: " /"; margin-left: 8px; color: #778397; }
+.guide-opening, .guide-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(34px, 4vw, 70px);
+}
+.jcl-site .project-guide .guide-opening h1 {
+  font-size: clamp(44px, 4.65vw, 76px);
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+.project-guide p:not(.eyebrow) { line-height: 1.7; color: var(--muted); margin-bottom: 18px; }
+.project-guide .button { margin-top: 8px; }
+.guide-opening figure { margin: 0; }
+.guide-opening img { width: 100%; height: auto; max-height: 440px; object-fit: contain; border-radius: 22px; background: #eef3f9; }
+.guide-opening figcaption { font-size: 15px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
+.guide-notes { align-items: start; padding: clamp(24px, 3.2vw, 54px); background: #f2f6fb; border-radius: 24px; }
+.project-guide h2 { font-size: clamp(30px, 2.7vw, 44px); margin-bottom: 18px; }
+.project-guide .guide-notes p:last-child { margin-bottom: 0; }
+.property-work { margin-block: 58px 40px; }
+.property-work .home-recent-grid { margin-top: 26px; }
+.jcl-site .site-main .project-guide :is(p,figcaption) a[href],
+.jcl-site .site-main .construction-services .service-row-body h3 a[href] {
+  text-decoration: underline;
+  text-decoration-color: #9cb5d0;
+  text-underline-offset: .19em;
+  text-decoration-thickness: 1px;
+}
+.jcl-site .site-main .company-introduction p a[href] { color: #9bd2ff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 800px) {
+  .guide-opening, .guide-notes { grid-template-columns: 1fr; gap: 26px; }
+  .jcl-site .project-guide .guide-opening h1 { font-size: clamp(34px, 9vw, 52px); }
+  .guide-path { margin-top: 22px; }
+  .guide-opening img { max-height: none; }
+  .project-guide .home-recent-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .jcl-site .arrival-copy .eyebrow { letter-spacing: .08em; text-align: center; }
+  .jcl-site .arrival-copy .eyebrow::before,.jcl-site .arrival-copy .eyebrow::after { width: 16px; }
+}

@@ -1,11 +1,14 @@
-﻿import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import './services.css';
+import Image from 'next/image';
+import Link from 'next/link';
 import FAQAccordion from '@/components/FAQAccordion';
 import ConstructionLayout from '@/components/ConstructionLayout';
 import { constructionServices } from '@/data/construction';
 import { pageMetadata } from '@/lib/seo/site';
 
 export const metadata = pageMetadata({
-  title: 'Construction Services | JCL Royal Group',
+  title: 'Building & Construction Services in Ghana | JCL Royal Group',
   description:
     'Six connected services for your Ghana building project: architectural drawings, bills of quantities, land surveying, residential and commercial construction, and project management.',
   path: '/services',
@@ -39,15 +42,21 @@ const PHASES: { id: string; eyebrow: string; title: string; description: string;
 
 export default function ServicesPage() {
   const byId = new Map(constructionServices.map(s => [s.id, s]));
-  let counter = 0;
 
   return (
     <ConstructionLayout>
-      <div className="content-width">
-        <header className="page-heading">
-          <p className="eyebrow">Our expertise</p>
-          <h1>From the first drawing.<br /><em>To the final detail.</em></h1>
-          <p>Six connected services for your building project. Start with the support you need today and discuss how we can take the work forward together.</p>
+      <div className="content-width construction-services">
+        <header className="service-intro">
+          <div className="page-heading">
+            <p className="eyebrow">Our expertise</p>
+            <h1>From the first drawing.<br /><em>To the final detail.</em></h1>
+            <p>Choose the support you need, from surveying your land and estimating costs to building and managing your project.</p>
+          </div>
+          <Link className="service-preview" href="/projects">
+            <Image src="/images/projects/jcl-estate-aerial.jpg" width={1280} height={720}
+              alt="Aerial view of rows of homes in Ghana" sizes="(min-width: 960px) 46vw, 1px" />
+            <span>Explore the gallery <ArrowUpRight size={18} /></span>
+          </Link>
         </header>
 
         <div className="service-phases">
@@ -62,18 +71,17 @@ export default function ServicesPage() {
                 {phase.serviceIds.map(id => {
                   const service = byId.get(id);
                   if (!service) return null;
-                  counter += 1;
-                  const number = counter.toString().padStart(2, '0');
+
                   return (
                     <article className="service-row" key={service.id} id={service.id}>
                       <div className="service-row-marker" aria-hidden="true">
-                        <span className="service-row-number">{number}</span>
+                        <Image src={service.image} alt="" fill sizes={phase.id === 'plan' ? '(max-width: 700px) 90vw, 30vw' : '(max-width: 700px) 90vw, 46vw'} />
                       </div>
                       <div className="service-row-body">
-                        <h3>{service.title}</h3>
+                        <h3><Link href={'/services/' + service.id}>{service.title}</Link></h3>
                         <p>{service.description}</p>
-                        <Link className="text-link" href={'/contact?service=' + service.id}>
-                          Discuss this service
+                        <Link className="text-link" href={'/contact?service=' + service.id + '#project-inquiry'}>
+                          Discuss this service<span className="sr-only">{' — ' + service.title}</span>
                         </Link>
                       </div>
                     </article>

@@ -56,7 +56,8 @@ function resolveFinishLevel(id: FinishLevelId) {
 function resolveCurrency(code: CurrencyCode, overrideRate?: number) {
   const currency = CURRENCIES.find(c => c.code === code);
   if (!currency) throw new Error('Unknown currency: ' + code);
-  const rate = typeof overrideRate === 'number' && overrideRate > 0 ? overrideRate : currency.ghsPerUnit;
+  const rate = code === 'GHS' ? 1 : overrideRate;
+  if (!rate || !Number.isFinite(rate) || rate < 0.0001) throw new Error('Missing or invalid exchange rate');
   return { code: currency.code, symbol: currency.symbol, ghsPerUnit: rate };
 }
 
@@ -265,7 +266,7 @@ export function buildSendMessage(input: SendSummaryInputs): string {
   }
   lines.push(line('Estimated duration', input.durationMonths.low + '–' + input.durationMonths.high + ' months'));
   lines.push('');
-  lines.push('I understand this is an indicative estimate, not a quote. Please follow up to discuss next steps and a proper Bill of Quantities after a site assessment.');
+  lines.push('I used the 2026 Greater Accra construction rates for early budgeting. I understand this is a planning estimate and actual costs may vary. Could we discuss a site assessment and a detailed Bill of Quantities?');
   lines.push('');
   lines.push('Thank you.');
   return lines.join('\n');

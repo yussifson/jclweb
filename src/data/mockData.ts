@@ -1,4 +1,4 @@
-export interface PropertyTypePortfolio {
+﻿export interface PropertyTypePortfolio {
   id: string;
   title: string;
   category: 'Residential' | 'Commercial' | 'Villas' | 'Penthouses' | 'Townhouses' | 'Mixed-Use';
@@ -84,52 +84,42 @@ export interface Testimonial {
 // Authentic Company & Leadership Data (from jclroyalgh.com)
 // ----------------------------------------------------
 
+export const PARTNERSHIP_CONTACT = {
+  email: 'partnership@jclroyalgh.com',
+  whatsapp: 'https://wa.me/233241717168',
+  number: '+233 24 171 7168',
+};
+
 export const COMPANY_INFO = {
-<<<<<<< HEAD
   name: 'JCL Real Estate',
-=======
-  name: 'JCL Royal Group Ltd',
->>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
   shortName: 'JCL Group',
   ceo: {
     name: 'Mr. Eric Kwaw',
-    title: 'CEO & Founder',
-    tagline: 'A hands-on builder of brands, deals, and customer trust, with a sharp eye for the details.',
-    bio: 'Mr. Eric Kwaw, the visionary CEO and founder of JCL Group, has built an enterprise founded on dependable property solutions, litigation-free land development, civil construction excellence, and trusted Tonefo electrical gadget supply. His leadership guarantees transparency, prompt delivery, and lifelong client satisfaction.',
+    title: 'Founder & Managing Director',
+    tagline: 'Works directly with every client, from the first drawing to the final handover.',
+    bio: 'Eric Kwaw founded JCL to give clients in Ghana a single team they can trust for the whole arc of a building project: drawings, surveys, quantities, construction and handover. He stays close to each build and is the point of contact for every project the company takes on.',
     image: 'https://res.cloudinary.com/dqidnnssq/image/upload/v1771239782/ceo_ukjbgd.jpg',
   },
-<<<<<<< HEAD
   logo: '/images/jcl-real-estate-logo.jpg',
-=======
-  logo: '/images/jcl-royal-group.jpg',
->>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
   motto: 'Get us your land and we will pre-finance your building',
   phones: [
-    { label: 'Primary / WhatsApp', number: '055 266 6222', clean: '0552666222' },
-    { label: 'Office Line 1', number: '055 262 2226', clean: '0552622226' },
-    { label: 'Office Line 2', number: '055 266 6266', clean: '0552666266' },
+    { label: 'Primary / WhatsApp', number: '055 266 6222', clean: '+233552666222' },
+    { label: 'Office Line 1', number: '055 262 2226', clean: '+233552622226' },
+    { label: 'Office Line 2', number: '055 266 6266', clean: '+233552666266' },
   ],
   email: 'info@jclroyalgh.com',
-  address: 'New Bortiano, West Hills Mall - GCB, Adjacent GRA, Greater Accra, Ghana',
+  address: 'New Bortianor, West Hills Mall - GCB, Adjacent GRA, Greater Accra, Ghana',
   locationDetails: {
-    town: 'New Bortiano',
+    town: 'New Bortianor',
     landmark: 'West Hills Mall - GCB, Adjacent GRA',
-<<<<<<< HEAD
     building: 'GCB Bank Building (Ground Floor), StarLife (1st Floor), JCL Real Estate (Top Floor)',
-=======
-    building: 'GCB Bank Building (Ground Floor), StarLife (1st Floor), JCL Royal Group (Top Floor)',
->>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
-    directions: 'Located at New Bortiano near West Hills Mall, in the GCB Bank building directly adjacent to the Ghana Revenue Authority (GRA) office.',
+    directions: 'Located at New Bortianor near West Hills Mall, in the GCB Bank building directly adjacent to the Ghana Revenue Authority (GRA) office.',
   },
   officeImages: [
     {
       src: '/images/office/office-building-1.jpg',
-<<<<<<< HEAD
-      alt: 'JCL Real Estate Corporate Headquarters - Street View at New Bortiano',
-=======
-      alt: 'JCL Royal Group Corporate Headquarters - Street View at New Bortiano',
->>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
-      title: 'Headquarters Building - New Bortiano',
+      alt: 'JCL Real Estate Corporate Headquarters - Street View at New Bortianor',
+      title: 'Headquarters Building - New Bortianor',
       caption: 'Main roadside view showing JCL sign, GCB Bank on ground floor, adjacent GRA & near West Hills Mall'
     },
     {
@@ -142,20 +132,47 @@ export const COMPANY_INFO = {
       src: '/images/office/office-building-4.jpg',
       alt: 'JCL Corporate Entrance - Ground Floor GCB & StarLife',
       title: 'Entrance & Customer Reception Floor',
-      caption: 'Direct entrance floor with parking and customer reception at New Bortiano'
+      caption: 'Direct entrance floor with parking and customer reception at New Bortianor'
     },
     {
       src: '/images/office/office-building-3.jpg',
       alt: 'JCL Office Enclave & Surrounding Neighbourhood',
       title: 'Elevated View of Office Premises',
-      caption: 'Spacious visitor parking and commercial neighbourhood at New Bortiano'
+      caption: 'Spacious visitor parking and commercial neighbourhood at New Bortianor'
     }
   ],
   social: {
     linkedin: 'https://www.linkedin.com/in/jclroyalgh',
     tiktok: 'https://www.tiktok.com/@jclrealestate',
     whatsapp: 'https://wa.me/233552666222?text=Hello%20JCL%20Royal%20Group%20Team',
-  }
+  },
+  experience: 'Over 20 years of excellence in service delivery',
+  mission: 'We deliver world-class services across infrastructure, technology and real estate by integrating cutting-edge engineering, robust project management, and sustainable practices.',
+  vision: 'To be the premier multi-sector conglomerate in West Africa, recognised for driving sustainable industrialisation, digital transformation and infrastructural excellence that empowers communities and builds Ghana’s future.',
+  groupOverview: 'JCL Royal Group is a multi-sector conglomerate serving Ghana across infrastructure technology, real estate, hospitality, and strategic partnerships, with more than two decades of delivery experience.',
+  divisions: [
+    { name: 'Real Estate', summary: 'Property sales, investment advisory, and turnkey residential and commercial development.' },
+    { name: 'Construction', summary: 'Building, renovation and end-to-end project delivery for private and corporate clients.' },
+    { name: 'Tonefo', summary: 'Retail and distribution of trusted home appliances, gadgets, solar and smart home systems, with after-sales support.' },
+    { name: 'Mining & Equipment', summary: 'JCL Mining coordinates site preparation, equipment hire and industrial supply enquiries.' },
+    { name: 'Steel & Fabrication', summary: 'Structural steelwork, welding, rubber lining and machinery repairs with specialist contractors.' },
+    { name: 'Electronics & Energy', summary: 'JCL Electronics supplies electrical goods and welcomes solar and smart-home installation partners.' },
+    { name: 'Travel & Tours', summary: 'JCL Travel and Tour welcomes proposals from travel agencies, tour operators and hospitality partners.' },
+    { name: 'Property Maintenance', summary: 'Inspections, repairs and facility care for completed properties and estates.' },
+  ],
+  coreValues: [
+    { title: 'Integrity', description: 'Absolute transparency, strict regulatory compliance and ethical governance in all operations.' },
+    { title: 'Reliability', description: 'Delivering complex, large-scale projects on time, within budget, and to precise specifications.' },
+    { title: 'Excellence', description: 'Setting the benchmark for quality control and operational safety in West Africa.' },
+    { title: 'Innovation', description: 'Continuous integration of modern technologies across every business unit.' },
+    { title: 'National Progress', description: 'Aligning our corporate goals with the socio-economic development of Ghana.' },
+    { title: 'Sustainability', description: 'Eco-friendly engineering, green building practices and responsible resource management.' },
+    { title: 'Partnership', description: 'Transparent, long-term alliances with corporate, institutional and community stakeholders.' },
+  ],
+  culture: {
+    headline: 'We build more than homes. We build trust.',
+    pillars: ['Client first', 'Integrity', 'Teamwork', 'Excellence', 'Accountability'],
+  },
 };
 
 export const MOCK_AGENTS: Agent[] = [
@@ -731,17 +748,13 @@ export const MOCK_FAQS: FAQItem[] = [
   {
     id: 'faq-3',
     question: 'What is the process for scheduling a site inspection?',
-    answer: 'Site inspections are conducted from Monday through Saturday. You can book an inspection directly via WhatsApp (055 266 6222) or our online inquiry form. We provide transport from our office in New Bortiano (West Hills Mall - GCB, Adjacent GRA) to the site with a certified surveyor on hand to confirm beacon boundaries.',
+    answer: 'Site inspections are conducted from Monday through Saturday. You can book an inspection directly via WhatsApp (055 266 6222) or our online inquiry form. We provide transport from our office in New Bortianor (West Hills Mall - GCB, Adjacent GRA) to the site with a certified surveyor on hand to confirm beacon boundaries.',
     category: 'Site Inspection'
   },
   {
     id: 'faq-4',
-<<<<<<< HEAD
     question: 'What does Turnkey Construction cover with JCL Real Estate?',
-=======
-    question: 'What does Turnkey Construction cover with JCL Royal Group?',
->>>>>>> ae3c7ee18a3d4a6080b5971da2fde40ee502864b
-    answer: 'Our turnkey service covers the full spectrum: architectural concept, structural engineering drawings, municipal building permits, excavation, structural masonry, roofing, plumbing, electrical installations (including Tonefo smart automation), and luxury interior finishes—delivering keys to a move-in ready home.',
+    answer: 'Our turnkey service covers the full spectrum: architectural concept, structural engineering drawings, municipal building permits, excavation, structural masonry, roofing, plumbing, electrical installations (including Tonefo smart automation), and luxury interior finishes, delivering keys to a move-in ready home.',
     category: 'Construction'
   },
   {

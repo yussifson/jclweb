@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none" stroke="#c1e4ff">
+  <title>Residential concept plan</title>
+  <defs>
+    <pattern id="boards" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0V9" stroke-opacity=".5"/></pattern>
+    <pattern id="tiles" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" stroke-opacity=".5"/></pattern>
+    <g id="bed">
+      <rect width="86" height="95"/><path d="M0 25H86M0 31H86M0 6H86"/>
+      <rect x="6" y="9" width="34" height="14" rx="3"/><rect x="46" y="9" width="34" height="14" rx="3"/>
+      <path d="M-24 0H-4V20H-24ZM90 0H110V20H90Z"/><circle cx="-14" cy="10" r="5"/><circle cx="100" cy="10" r="5"/>
+    </g>
+    <g id="seat"><rect x="-12" y="-12" width="24" height="24" rx="5"/><path d="M-12 -8H12"/></g>
+    <g id="tree" stroke-width=".8">
+      <circle r="48" stroke-dasharray="3 3"/><circle r="5"/>
+      <path id="leaf" d="M0 0Q7 -35 28 -34Q40 -12 0 0L30 -28"/>
+      <use href="#leaf" transform="rotate(40)"/><use href="#leaf" transform="rotate(80)"/><use href="#leaf" transform="rotate(120)"/><use href="#leaf" transform="rotate(160)"/><use href="#leaf" transform="rotate(200)"/><use href="#leaf" transform="rotate(240)"/><use href="#leaf" transform="rotate(280)"/><use href="#leaf" transform="rotate(320)"/>
+    </g>
+    <g id="door"><path d="M0 0V-38"/><path d="M0 -38A38 38 0 0 1 38 0" stroke-dasharray="3 2"/></g>
+    <g id="tick"><path d="M-5 5L5 -5" stroke-width="2"/></g>
+  </defs>
+  <g transform="rotate(-9 360 230)">
+    <g opacity=".65">
+      <path d="M-30 22H761M-30 435H761M60 -80V530M658 -80V530" stroke-dasharray="22 6 4 6"/>
+      <path d="M115 -50V460M310 9V82M470 9V82M610 -50V460M28 74H712M28 224H98M28 388H712"/>
+      <path d="M88 47H636M88 416H636M86 33V432M644 33V432"/>
+      <use href="#tick" x="115" y="47"/><use href="#tick" x="310" y="47"/><use href="#tick" x="470" y="47"/><use href="#tick" x="610" y="47"/><use href="#tick" x="86" y="74"/><use href="#tick" x="86" y="224"/><use href="#tick" x="86" y="388"/><use href="#tick" x="115" y="416"/><use href="#tick" x="610" y="416"/><use href="#tick" x="644" y="74"/><use href="#tick" x="644" y="388"/>
+    </g>
+    <g stroke="none" fill="#d6f0ff" font-family="monospace" font-size="11" text-anchor="middle">
+      <text x="210" y="41">3 900</text><text x="390" y="41">3 200</text><text x="540" y="41">2 800</text>
+      <text x="363" y="410">9 900</text><text transform="translate(638 231) rotate(-90)">6 280</text>
+      <text transform="translate(80 150) rotate(-90)">3 000</text><text transform="translate(80 306) rotate(-90)">3 280</text>
+    </g>
+    <g opacity=".68"><use href="#tree" x="45" y="302"/><use href="#tree" x="683" y="143"/><use href="#tree" transform="translate(655 227) scale(.65)"/></g>
+    <path d="M115 74H610V388H115Z" fill="#164576" fill-opacity=".55"/>
+    <path d="M310 74H470V177H310Z" fill="url(#tiles)"/>
+    <path d="M470 302H610V388H470Z" fill="url(#boards)"/>
+    <g stroke-width="7" stroke="#e1f2ff" stroke-linecap="square">
+      <path d="M115 115V74H181M254 74H383M413 74H509M573 74H610V121M610 169V302H578M501 302H470V323M470 374V388H418M369 388H332M249 388H182M140 388H115V350M115 291V172"/>
+      <path d="M115 224H310M310 74V177M310 224V238M310 282V388M310 177H333M377 177H470V74M418 177V194M418 238V284"/>
+    </g>
+    <path d="M115 74H610V388H115ZM118 74V388M115 77H610M607 74V388M115 385H610M470 302H610M470 305H610M470 302V388M473 302V388"/>
+    <use href="#bed" x="167" y="82"/><use href="#bed" transform="translate(209 268) rotate(90)"/>
+    <use href="#door" transform="translate(310 219) rotate(-90)"/><use href="#door" transform="translate(310 244) rotate(-90) scale(-1 1)"/>
+    <use href="#door" transform="translate(336 177)"/><use href="#door" transform="translate(372 388) scale(1.15)"/>
+    <path d="M121 198H226V220H121ZM121 198L226 220M121 220L226 198M280 311H306V384H280ZM280 311L306 384M306 311L280 384"/>
+    <path d="M421 78H465V135H421ZM421 78L465 135M421 135L465 78M319 80H351V101H319Z"/>
+    <ellipse cx="335" cy="91" rx="11" ry="7"/><rect x="380" y="81" width="19" height="29" rx="8"/>
+    <path d="M477 80H603V110H477ZM477 110V146H503V110M477 146L503 110M503 146L477 110"/>
+    <rect x="518" y="85" width="37" height="19" rx="3"/><circle cx="542" cy="93" r="2"/>
+    <circle cx="577" cy="94" r="7"/><circle cx="594" cy="94" r="6"/>
+    <rect x="477" y="162" width="95" height="36"/><use href="#seat" x="497" y="214"/><use href="#seat" x="535" y="214"/>
+    <rect x="443" y="247" width="99" height="42" rx="3"/><use href="#seat" transform="translate(560 268) rotate(90)"/>
+    <path d="M317 210H341V297H317ZM324 210V297M324 239H341M324 268H341"/>
+    <rect x="359" y="232" width="35" height="56" rx="4"/><path d="M364 237H389V283H364ZM411 209V298" stroke-width="2"/>
+    <circle cx="542" cy="346" r="19"/><use href="#seat" transform="translate(508 346) rotate(-90)"/><use href="#seat" transform="translate(576 346) rotate(90)"/>
+    <g fill="#e0f4ff" stroke="none" font-family="monospace" font-size="9" letter-spacing="1.5" text-anchor="middle">
+      <text x="256" y="192">BED 01</text><text x="244" y="329">BED 02</text><text x="394" y="155">BATH</text>
+      <text x="547" y="139">KITCHEN</text><text x="386" y="317">LIVING</text><text x="540" y="380">TERRACE</text>
+    </g>
+  </g>
+</svg>

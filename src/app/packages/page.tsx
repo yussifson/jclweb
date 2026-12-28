@@ -1,40 +1,14 @@
 import Link from 'next/link';
+import { paymentPackages } from '@/data/paymentPackages';
 import ConstructionLayout from '@/components/ConstructionLayout';
 import { pageMetadata } from '@/lib/seo/site';
 
 export const metadata = pageMetadata({
-  title: 'Payment Packages | JCL Royal Group',
+  title: 'Construction Payment Options in Ghana | JCL Royal Group',
   description:
     'Three ways to pay for your Ghana build with JCL Royal Group: a 40/60 split, pay-as-you-go stage payments, or full payment. Scope and milestones agreed first.',
   path: '/packages',
 });
-
-const packages = [
-  {
-    id: '40-60',
-    label: 'Split payment',
-    title: '40 / 60',
-    summary: 'Forty per cent at commencement, sixty per cent against agreed milestones.',
-    description: 'Useful when you want to begin work after a defined deposit and settle the balance as the build reaches agreed stages. Milestones are set from the drawings and BOQ.',
-    bestFor: 'Clients with the deposit ready and a clear project timeline.',
-  },
-  {
-    id: 'pay-as-you-go',
-    label: 'Stage payments',
-    title: 'Pay as you go',
-    summary: 'Payments broken into stages that follow the schedule of work.',
-    description: 'A rolling arrangement where each stage of construction is funded as it is reached. Suits clients who want to move in step with the site rather than commit a large amount up-front.',
-    bestFor: 'Clients funding the build gradually or managing cash flow.',
-  },
-  {
-    id: 'full-payment',
-    label: 'Complete payment',
-    title: 'Full payment',
-    summary: 'One payment up front against the agreed scope and quotation.',
-    description: 'For clients who prefer to settle the project cost in a single payment after the scope, drawings and quotation are agreed. Terms and schedule of work are set in writing.',
-    bestFor: 'Clients with the full budget ready and a fixed-scope build.',
-  },
-];
 
 export default function PackagesPage() {
   return (
@@ -47,7 +21,7 @@ export default function PackagesPage() {
         </header>
 
         <div className="packages-grid">
-          {packages.map((pkg, index) => (
+          {paymentPackages.map((pkg, index) => (
             <article className="package-choice" key={pkg.id}>
               <div className="package-choice-head">
                 <p className="eyebrow">{pkg.label}</p>
@@ -60,7 +34,13 @@ export default function PackagesPage() {
                 <dt>Best for</dt>
                 <dd>{pkg.bestFor}</dd>
               </dl>
-              <Link href={'/contact?service=payment-packages#' + pkg.id} className="text-link">Discuss this package</Link>
+              <Link
+                href={`/contact?service=payment-packages&package=${pkg.id}#project-inquiry`}
+                className="text-link"
+                aria-label={`Discuss this package: ${pkg.title}`}
+              >
+                Discuss this package
+              </Link>
             </article>
           ))}
         </div>

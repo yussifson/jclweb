@@ -14,7 +14,7 @@ export const DIASPORA_FAQ: FaqItem[] = [
       {
         kind: 'text',
         value:
-          'Yes, this is exactly who we build for. You share your plot and plans, we verify the land, produce the drawings and Bill of Quantities, agree a staged payment plan, and build while sending you updates at every stage.',
+          'Yes, this is exactly who we build for. You share your plot and plans, we check the site, produce the drawings and Bill of Quantities, agree a staged payment plan, and build while sending you updates at every stage.',
       },
     ],
   },
@@ -24,7 +24,7 @@ export const DIASPORA_FAQ: FaqItem[] = [
       {
         kind: 'text',
         value:
-          'Our surveyor checks the boundaries and title before any construction money moves, and you or your lawyer can verify the documents independently. We would rather find a problem before you build than after.',
+          'Our surveyor checks site boundaries. We ask for a separate legal review of the title, searches and third-party rights before agreeing terms.',
       },
     ],
   },
@@ -34,7 +34,7 @@ export const DIASPORA_FAQ: FaqItem[] = [
       {
         kind: 'text',
         value:
-          'No. Payments are tied to verified, completed stages (40/60 or pay-as-you-go), so you never hand over the full amount before the work is done.',
+          'No. You can discuss a 40% deposit with the balance paid against agreed milestones, or pay as you go. Full payment is optional.',
       },
     ],
   },
@@ -54,7 +54,7 @@ export const DIASPORA_FAQ: FaqItem[] = [
       {
         kind: 'text',
         value:
-          'Use our cost estimator for an indicative figure in Cedis, Dollars, Pounds or Euros; the exact cost is confirmed in your Bill of Quantities after a site assessment. ',
+          'Our estimator uses local construction data from Greater Accra, Ghana, to suggest a budget range in cedis, dollars, pounds or euros. For a project-specific quote, ask JCL about a site assessment and a detailed Bill of Quantities. ',
       },
       { kind: 'link', href: '/simulator', label: 'Open the cost estimator' },
     ],

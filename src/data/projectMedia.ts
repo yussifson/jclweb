@@ -4,8 +4,8 @@ export const heroMedia: {
  poster: string; alt: string; credit: string; videoSrc?: string;
 } = {
  poster: '/images/architecture/residence.jpg',
- alt: 'Contemporary residence; architecture inspiration, not a JCL project',
- credit: 'Architecture inspiration · Unsplash',
+ alt: 'Contemporary residence',
+ credit: '',
  // videoSrc: '/videos/jcl-project-hero.mp4',
 };
 

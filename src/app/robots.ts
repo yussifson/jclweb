@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
+        // Public pages are available to search engines, including OAI-SearchBot.
         userAgent: '*',
         allow: '/',
       },
