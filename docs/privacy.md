@@ -7,7 +7,7 @@
 - Assign an owner to handle access, correction, deletion, objection, consent withdrawal and incident reports at info@jclroyalgh.com. Verify identity proportionately. Avoid asking for full identity documents by ordinary email. Document requests and responses. Keep direct marketing permission separate.
 - Confirm actual retention periods for enquiries, contracts, provider logs, backups and GA4. Apply the minimum needed. Configure GA4 user and event data retention at the shortest suitable interval. Cookie expiry is separate from Analytics data retention.
 - Create the web stream only after accepting the applicable terms. Use the JCL account. Disable enhanced measurement, user-provided data, advertising links, Google signals and unnecessary sharing. Do not install a second tag, tracking plug-in or automatic form collector.
-- Set NEXT_PUBLIC_GA_MEASUREMENT_ID only on the authorised production project, then rebuild. It must be a public G- measurement ID. Never put a secret or account credential here. Remove it and rebuild to disable collection. Check Realtime with an authorised opt-in test before relying on the reports.
+- Only the canonical website uses JCL's public GA4 ID. To override it, set NEXT_PUBLIC_GA_MEASUREMENT_ID on the authorised production project and rebuild. Use an empty value or "off" to disable collection. Never put a secret or account credential here. Check Realtime with an authorised opt-in test before relying on the reports.
 
 ## Manual checks for each release
 

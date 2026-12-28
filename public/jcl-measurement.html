@@ -1,2 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>JCL measurement</title></head><body></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>JCL measurement</title>
+  <script>
+    // Construct tag commands and options in the same window as the Google library.
+    window.dataLayer = [];
+    function gtag() { window.dataLayer.push(arguments); }
+    function sendCommand(json) { gtag(...JSON.parse(json)); }
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_personalization: 'denied', ad_user_data: 'denied'
+    });
+    gtag('set', 'send_page_view', false);
+    gtag('set', 'cookie_domain', 'none');
+    gtag('set', 'cookie_update', false);
+    gtag('set', 'cookie_expires', 180 * 86400);
+    gtag('js', new Date());
+  </script>
+</head>
+<body></body>
+</html>

@@ -96,7 +96,7 @@ export default function PrivacyControls() {
       <p>We remember this choice for 180 days on this browser. Staff sign-in also needs session cookies.</p>
       <label><input type="checkbox" checked={enabled} onChange={e => setEnabled(e.target.checked)} /> Google Analytics</label>
       <p>Allow Google to measure page views and actions such as opening an enquiry. Turning this off stops future tracking and removes this site's analytics cookies.</p>
-      {!configured && <p>Analytics is currently inactive. If you allow it, measurement can start once JCL enables it.</p>}
+      {choice !== undefined && !configured() && <p>Analytics is currently inactive. If you allow it, measurement can start once JCL enables it.</p>}
       <div className="cookie-actions">
         <button type="button" onClick={() => save(false)}>Reject optional</button>
         <button type="button" onClick={() => save(enabled)}>Save choices</button>

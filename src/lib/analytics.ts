@@ -1,32 +1,40 @@
 import { constructionServices } from '@/data/construction';
+import { SITE_URL } from '@/lib/seo/site';
 
 const publicPaths = new Set([
   '/', '/services', '/projects', '/properties', '/partnerships', '/packages', '/about',
   '/verify', '/contact', '/tonefo', '/building-from-abroad', '/simulator',
   ...constructionServices.map(service => '/services/' + service.id),
 ]);
-const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '';
-export const configured = /^G-[A-Z0-9]{6,20}$/.test(id);
+// Only the canonical JCL site may use the production stream. An empty override disables it.
+const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? 'G-7SXZS1DW0P';
+export function configured() {
+  return typeof window !== 'undefined' && location.origin === SITE_URL &&
+    process.env.NEXT_PUBLIC_VERCEL_ENV !== 'preview' && /^G-[A-Z0-9]{6,20}$/.test(id);
+}
 export const lifetime = 180 * 86400;
 
 export function clearAnalyticsCookies() {
-  if (!configured) return;
+  if (!configured()) return;
   for (const name of ['_ga', '_ga_' + id.slice(2)]) {
-    document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+    const removal = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+    document.cookie = removal;
+    document.cookie = removal + '; Domain=jclroyalgh.com';
   }
 }
 
 // Keep the Google tag in a separate document so automatic link/form listeners
 // cannot read draft URLs, form inputs, or the parent page's query string.
 export function measurePage(path: string) {
-  if (!configured || !publicPaths.has(path) || process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview') return;
+  if (!configured() || !publicPaths.has(path)) return;
   const frame = document.createElement('iframe');
   frame.hidden = true;
   frame.title = 'JCL analytics';
   frame.referrerPolicy = 'no-referrer';
   frame.src = '/jcl-measurement.html';
-  const queue: IArguments[] = [];
-  function tag(..._args: unknown[]) { queue.push(arguments); }
+  let dispatch: ((json: string) => void) | undefined;
+  const pending: string[] = [];
+  function tag(...args: unknown[]) { dispatch?.(JSON.stringify(args)); }
   const page = {
     page_location: location.origin + path,
     page_title: path === '/' ? 'Home' : path.slice(1),
@@ -35,14 +43,14 @@ export function measurePage(path: string) {
   frame.onload = () => {
     const win = frame.contentWindow;
     if (!frame.isConnected || !win) return;
-    Object.assign(win, { dataLayer: queue, gtag: tag });
-    tag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied',
-      ad_personalization: 'denied', ad_user_data: 'denied' });
-    tag('js', new Date());
+    dispatch = (win as Window & {sendCommand?: (json: string) => void}).sendCommand;
+    if (!dispatch) return;
+    tag('set', page);
     tag('config', id, { ...page, send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false, cookie_domain: 'none',
       cookie_expires: lifetime, cookie_update: false });
     tag('event', 'page_view', page);
+    for (const event of pending.splice(0)) tag('event', event, page);
     const script = win.document.createElement('script');
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     script.async = true;
@@ -51,7 +59,7 @@ export function measurePage(path: string) {
   document.body.append(frame);
 
   // Only fixed event names, never link destinations, labels or form values.
-  const send = (name: string) => tag('event', name, page);
+  const send = (name: string) => dispatch ? tag('event', name, page) : pending.push(name);
   function click(e: MouseEvent) {
     if (!(e.target instanceof Element)) return;
     const action = e.target.closest('a,button');
